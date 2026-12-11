@@ -3,6 +3,7 @@ import math
 from datetime import date, timedelta
 
 from .data import WEEKDAYS, MONTHS, sunday_index
+from .heading import heading, heading_width
 from .svgbase import backdrop, brackets, open_svg, txt
 from .util import CHAR, esc, fmt_int, text_w
 
@@ -167,9 +168,13 @@ def render_radar(rep: dict, cfg: dict, th: dict) -> str:
         f'type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="22s" repeatCount="indefinite"/></circle>'
     )
     val = fmt_int(c["value"])
-    size = min(34, 112 / (len(val) * CHAR))
+    size = 34.0
+    while size > 14 and (heading_width(val, th, size) or 1e9) > 118:
+        size -= 1
+    if heading_width(val, th, size) is None:
+        size = min(34, 112 / (len(val) * CHAR))
     p += txt(cx, cy - 22, c["top"], "m", "middle")
-    p += f'<text x="{cx}" y="{cy + 10:.0f}" text-anchor="middle" font-weight="700" font-size="{size:.1f}" fill="url(#tg)" class="in">{esc(val)}</text>'
+    p += heading(cx, cy + 10, val, th, size, anchor="middle", fill="url(#tg)", cls="in")
     p += txt(cx, cy + 27, c["label"], "m", "middle")
     p += txt(cx, cy + 39, c["sub"], "s", "middle", 'style="letter-spacing:.8px"')
 

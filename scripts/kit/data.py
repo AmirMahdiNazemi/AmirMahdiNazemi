@@ -135,10 +135,19 @@ def build_report(kind, login, name, counts, today, extra, cfg) -> dict:
     peak = ["PEAK DAY", str(m["peak"]["count"]), "COMMITS" if kind == "org" else "EVENTS", _dm(m["peak"]["date"])]
 
     if kind == "org":
+        include_private = bool(cfg.get("include_private", False))
+        private_repos = int(extra.get("private_repos", 0) or 0)
+        if include_private:
+            scope_unit = "ALL REPOS"
+            scope_sub = f"{private_repos} PRIVATE INCLUDED" if private_repos else "NO PRIVATE ACCESS"
+        else:
+            scope_unit = "PUBLIC"
+            scope_sub = f"{extra['active_repos_30d']} ACTIVE / 30D"
+        top = extra.get("top_repo") or ["—", 0]
         tiles = [
-            ["REPOSITORIES", str(extra["repos"]), "PUBLIC", f"{extra['active_repos_30d']} ACTIVE / 30D"],
+            ["REPOSITORIES", str(extra["repos"]), scope_unit, scope_sub],
             ["STARS", f"{extra['stars']:,}", "TOTAL", "ACROSS ALL REPOS"],
-            ["FORKS", f"{extra['forks']:,}", "TOTAL", "ACROSS ALL REPOS"],
+            ["TOP REPO", f"{int(top[1]):,}", "COMMITS", str(top[0]).upper()[:18]],
             ["CONTRIBUTORS", str(extra["contributors"]), "PEOPLE", "COMMITTED IN 12 MO"],
             streak[0],
             peak,
@@ -257,7 +266,7 @@ query($login:String!,$cursor:String){
     repositories(first:100,after:$cursor,%PRIVACY%isFork:false,orderBy:{field:PUSHED_AT,direction:DESC}){
       pageInfo{ hasNextPage endCursor }
       nodes{
-        name isArchived stargazerCount forkCount pushedAt
+        name isArchived visibility stargazerCount forkCount pushedAt
         languages(first:6,orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } }
       }
     }
@@ -316,11 +325,14 @@ def fetch_org(login: str, token: str, cfg: dict) -> dict:
         cursor = info["endCursor"]
 
     counts, authors, langs = Counter(), set(), Counter()
-    stars = forks = active30 = 0
+    per_repo = {}
+    stars = forks = active30 = private_repos = 0
     cutoff30 = (now - timedelta(days=30)).isoformat()
     for repo in repos:
         stars += repo["stargazerCount"]
         forks += repo["forkCount"]
+        if repo.get("visibility") == "PRIVATE":
+            private_repos += 1
         for edge in repo["languages"]["edges"]:
             langs[edge["node"]["name"]] += edge["size"]
         if repo["pushedAt"] and repo["pushedAt"] >= cutoff30:
@@ -342,6 +354,7 @@ def fetch_org(login: str, token: str, cfg: dict) -> dict:
                 d = date.fromisoformat(node["committedDate"][:10])
                 if since_d <= d <= today:
                     counts[d] += 1
+                    per_repo[repo["name"]] = per_repo.get(repo["name"], 0) + 1
                 a = node["author"] or {}
                 who = (a.get("user") or {}).get("login") or a.get("name")
                 if who:
@@ -365,6 +378,8 @@ def fetch_org(login: str, token: str, cfg: dict) -> dict:
         full[d] = c
     extra = {
         "repos": len(repos),
+        "private_repos": private_repos,
+        "top_repo": list(max(per_repo.items(), key=lambda kv: kv[1])) if per_repo else None,
         "stars": stars,
         "forks": forks,
         "members": (org.get("membersWithRole") or {}).get("totalCount"),  # None if the token cannot see it
@@ -401,7 +416,8 @@ def demo_report(cfg: dict, today: date) -> dict:
     counts[burst_start + timedelta(days=5)] = 117
     if kind == "org":
         extra = {
-            "repos": 14, "stars": 1280, "forks": 214, "members": 9, "contributors": 7,
+            "repos": 17, "private_repos": 15, "top_repo": ["demo-prime", 412],
+            "stars": 1280, "forks": 214, "members": 9, "contributors": 7,
             "active_repos_30d": 6, "prs_merged": 311, "issues": 142,
             "langs": {"Python": 520, "TypeScript": 430, "Go": 180, "Shell": 70, "Rust": 90, "HCL": 30},
         }

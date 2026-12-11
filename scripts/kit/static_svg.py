@@ -2,6 +2,7 @@
 import math
 from datetime import date
 
+from .heading import heading, heading_width
 from .radar_svg import polar
 from .svgbase import backdrop, brackets, open_svg, txt
 from .util import CHAR, esc, text_w, wrap
@@ -51,10 +52,7 @@ def _dial(cx, cy, r, th, label):
         out.append(
             f'<g>{rot(dur, rev)}<circle cx="{cx}" cy="{cy - rad}" r="3.2" fill="{col}" filter="url(#glow)"/></g>'
         )
-    out.append(
-        f'<text x="{cx}" y="{cy + 40}" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="5" '
-        f'fill="url(#tg)">{esc(label)}</text>'
-    )
+    out.append(heading(cx, cy + 40, label, th, 13, 5, anchor="middle", fill="url(#tg)"))
     out.append(
         f'<g>{rot(60)}<path d="M{cx} {cy + 12}V{cy - r + 14}" stroke="{th["accent"]}" stroke-width="1.6" '
         f'filter="url(#glow)"/></g><circle cx="{cx}" cy="{cy}" r="3.6" fill="{th["accent"]}"/>'
@@ -75,12 +73,15 @@ def header_svg(cfg, th):
     p += txt(W - 48, 38, status, "l", "end")
     p += f'<path d="M48 54H{W - 48}" stroke="{th["line"]}" stroke-dasharray="2 5"/>'
 
-    ls_ratio = 0.14
-    fs = min(54, 600 / (len(name) * (CHAR + ls_ratio)))
-    p += (
-        f'<text x="48" y="130" class="rise" font-weight="700" font-size="{fs:.1f}" letter-spacing="{fs * ls_ratio:.1f}" '
-        f'fill="url(#tg)" filter="url(#glow)">{esc(name)}</text>'
-    )
+    ls_ratio = 0.10
+    fs = 54.0
+    while fs > 12 and (heading_width(name, th, fs, fs * ls_ratio) or 1e9) > 600:
+        fs -= 1
+    if heading_width(name, th, fs, fs * ls_ratio) is None:
+        fs = min(54, 600 / (len(name) * (CHAR + 0.14)))
+        ls_ratio = 0.14
+    p += heading(48, 130, name, th, fs, fs * ls_ratio, fill="url(#tg)", cls="rise",
+                 extra='filter="url(#glow)"')
     p += f'<text x="50" y="164" class="rise t" style="animation-delay:.25s" font-size="14" letter-spacing="3.4" opacity=".92">{esc(h.get("tagline", ""))}</text>'
     lines = wrap("MISSION: " + h.get("mission", ""), 74, 2)
     y = 204
@@ -107,8 +108,9 @@ def section_svg(th, n, title, tag):
     p += f'<rect x="16" y="11" width="46" height="24" rx="3" fill="{th["panel2"]}" stroke="{th["primary"]}"/>'
     p += f'<text x="39" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="{th["primary"]}">{esc(n)}</text>'
     ls = 6
-    p += f'<text x="80" y="29" font-size="15" font-weight="700" letter-spacing="{ls}" class="t">{esc(title)}</text>'
-    cur_x = 80 + len(title) * (15 * CHAR + ls) + 4
+    p += heading(80, 29, title, th, 15, ls, fill=th["text"])
+    tw = heading_width(title, th, 15, ls)
+    cur_x = 80 + (tw if tw is not None else len(title) * (15 * CHAR + ls)) + 4
     p += f'<rect class="blink" x="{cur_x:.0f}" y="14" width="9" height="18" fill="{th["primary"]}"/>'
     p += txt(W - 24, 28, tag, "l", "end")
     p += f'<path d="M6 14V6H14M{W - 14} 6H{W - 6}V14M6 {H - 14}V{H - 6}H14M{W - 14} {H - 6}H{W - 6}V{H - 14}" fill="none" stroke="{th["primary"]}" opacity=".8"/>'
@@ -185,8 +187,15 @@ def card_svg(cfg, th, i, proj):
         '<animate attributeName="opacity" values="1;.25;1" dur="1.8s" repeatCount="indefinite"/>' if live else ""
     ) + "</circle>"
     name = proj["name"]
-    fs = min(22, inner / (len(name) * CHAR))
-    p += f'<text x="18" y="66" font-size="{fs:.1f}" font-weight="700" fill="url(#tg)">{esc(name)}</text>'
+    disp = name.upper()
+    if heading_width(disp, th, 22.0) is None:
+        disp = name
+        fs = min(22, inner / (len(name) * CHAR))
+    else:
+        fs = 22.0
+        while fs > 10 and heading_width(disp, th, fs) > inner:
+            fs -= 0.5
+    p += heading(18, 66, disp, th, fs, fill="url(#tg)")
     for k, line in enumerate(wrap(proj.get("desc", ""), int(inner / (11.5 * CHAR + 0.1)), 3)):
         p += f'<text x="18" y="{94 + k * 17}" font-size="11.5" class="t" opacity=".82">{esc(line)}</text>'
     tx = 18
