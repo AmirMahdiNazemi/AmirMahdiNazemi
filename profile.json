@@ -1,0 +1,239 @@
+{
+  "kind": "user",
+  "login": "AmirMahdiNazemi",
+  "repo": "AmirMahdiNazemi/AmirMahdiNazemi",
+  "branch": "main",
+  "theme": "nebula",
+  "display_name": "AMIR MAHDI NAZEMI",
+  "dial_text": "AMN",
+  "header": {
+    "top": "AMIRMAHDINAZEMI  //  PERSONAL NODE  //  ONLINE",
+    "status": "LINK STABLE",
+    "tagline": "BUILDER  //  SOFTWARE  //  SYSTEMS",
+    "mission": "Build useful things, ship them properly, and keep learning in public.",
+    "bottom": "CALLSIGN AMIRMAHDINAZEMI   ·   NODE 01   ·   STATUS ACTIVE",
+    "dial_caption": "ORBIT 01"
+  },
+  "chips": [
+    {
+      "key": "org",
+      "label": "ORG",
+      "value": "AION TECHNOLOGIES",
+      "url": ""
+    },
+    {
+      "key": "status",
+      "label": "STATUS",
+      "value": "ACTIVE",
+      "url": ""
+    },
+    {
+      "key": "focus",
+      "label": "MODE",
+      "value": "BUILDING",
+      "url": ""
+    }
+  ],
+  "sections": [
+    {
+      "id": "identity",
+      "type": "identity",
+      "n": "01",
+      "title": "IDENTITY",
+      "tag": "DOSSIER"
+    },
+    {
+      "id": "forge",
+      "type": "projects",
+      "n": "02",
+      "title": "FORGE",
+      "tag": "ACTIVE BUILDS"
+    },
+    {
+      "id": "arsenal",
+      "type": "stack",
+      "n": "03",
+      "title": "ARSENAL",
+      "tag": "EQUIPMENT"
+    },
+    {
+      "id": "doctrine",
+      "type": "principles",
+      "n": "04",
+      "title": "DOCTRINE",
+      "tag": "RULES OF ENGAGEMENT"
+    },
+    {
+      "id": "orbit",
+      "type": "radar",
+      "n": "05",
+      "title": "ORBIT",
+      "tag": "LIVE TELEMETRY"
+    },
+    {
+      "id": "signal",
+      "type": "contact",
+      "n": "06",
+      "title": "SIGNAL",
+      "tag": "OPEN CHANNEL"
+    }
+  ],
+  "profile": [
+    [
+      "NAME",
+      "Amir Mahdi Nazemi"
+    ],
+    [
+      "HANDLE",
+      "@AmirMahdiNazemi"
+    ],
+    [
+      "CLASS",
+      "Builder"
+    ],
+    [
+      "ORG",
+      "Aion Technologies"
+    ],
+    [
+      "STATUS",
+      "Active"
+    ]
+  ],
+  "bio": [
+    "I build software and ship it. This page is the live log: what I'm working on, what I use, and how often I actually show up."
+  ],
+  "project_columns": 3,
+  "projects": [
+    {
+      "name": "PROJECT ALPHA",
+      "kind": "Tool",
+      "status": "Active",
+      "desc": "Replace this with a one-line pitch: what it does and why it exists.",
+      "tags": [
+        "PYTHON",
+        "CLI"
+      ],
+      "meta": "v0.1",
+      "url": ""
+    },
+    {
+      "name": "PROJECT BRAVO",
+      "kind": "Web app",
+      "status": "Active",
+      "desc": "Replace this with a one-line pitch: what it does and why it exists.",
+      "tags": [
+        "TYPESCRIPT",
+        "REACT"
+      ],
+      "meta": "beta",
+      "url": ""
+    },
+    {
+      "name": "PROJECT CHARLIE",
+      "kind": "Library",
+      "status": "Planned",
+      "desc": "Replace this with a one-line pitch: what it does and why it exists.",
+      "tags": [
+        "PYTHON"
+      ],
+      "meta": "idea",
+      "url": ""
+    }
+  ],
+  "stack": [
+    {
+      "title": "LANGUAGES",
+      "items": [
+        {
+          "name": "PYTHON",
+          "abbr": "PY"
+        },
+        {
+          "name": "TYPESCRIPT",
+          "abbr": "TS"
+        },
+        {
+          "name": "JAVASCRIPT",
+          "abbr": "JS"
+        },
+        {
+          "name": "BASH",
+          "abbr": "SH"
+        }
+      ]
+    },
+    {
+      "title": "SYSTEMS",
+      "items": [
+        {
+          "name": "GIT",
+          "abbr": "GT"
+        },
+        {
+          "name": "LINUX",
+          "abbr": "LX"
+        },
+        {
+          "name": "DOCKER",
+          "abbr": "DK"
+        },
+        {
+          "name": "ACTIONS",
+          "abbr": "CI"
+        }
+      ]
+    },
+    {
+      "title": "AI",
+      "items": [
+        {
+          "name": "CLAUDE",
+          "abbr": "CL"
+        },
+        {
+          "name": "COPILOT",
+          "abbr": "CP"
+        }
+      ]
+    }
+  ],
+  "principles": [
+    [
+      "Build what's needed",
+      "Every project starts from a real problem."
+    ],
+    [
+      "Ship small, ship often",
+      "Working software beats perfect plans."
+    ],
+    [
+      "Document honestly",
+      "READMEs say what works and what doesn't."
+    ],
+    [
+      "Finish properly",
+      "Tests, releases and docs are part of the job."
+    ]
+  ],
+  "radar": {
+    "title": "CHRONO RADAR",
+    "subtitle": "CONTRIBUTION ORBIT  //  LAST 12 MONTHS",
+    "status": "SWEEP ACTIVE",
+    "alt": "Contribution radar for AmirMahdiNazemi",
+    "caption": "Live data from the GitHub API. Refreshes every 12 hours."
+  },
+  "contact": {
+    "text": "Want to talk about a project, or just compare notes? Reach out through GitHub.",
+    "links": [
+      {
+        "label": "GitHub profile",
+        "url": "https://github.com/AmirMahdiNazemi"
+      }
+    ]
+  },
+  "footer": {
+    "left": "//  END OF TRANSMISSION",
+    "right": "AMIRMAHDINAZEMI  ·  CHANNEL OPEN"
+  }
+}
