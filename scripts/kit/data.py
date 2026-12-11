@@ -296,8 +296,16 @@ def fetch_org(login: str, token: str, cfg: dict) -> dict:
 
     repos, cursor, org = [], None, None
     query = ORG_REPOS_Q.replace("%PRIVACY%", "" if include_private else "privacy:PUBLIC,")
+    # The default Actions token has no read:org access, and asking for
+    # membersWithRole makes the whole organisation node come back null.
+    # Member count is optional (None below), so retry without it.
+    include_members = True
     while True:
-        data = gql(query, {"login": login, "cursor": cursor}, token)["data"]["organization"]
+        q = query if include_members else query.replace("membersWithRole{ totalCount }", "")
+        data = gql(q, {"login": login, "cursor": cursor}, token)["data"]["organization"]
+        if not data and include_members:
+            include_members = False
+            continue
         if not data:
             raise SystemExit(f"Organisation {login!r} not found.")
         org = data
