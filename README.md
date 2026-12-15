@@ -1,50 +1,49 @@
-<p align="center"><img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/header.svg" alt="AMIR MAHDI NAZEMI" width="100%"></p>
+<!-- AION PIXEL PROFILE — generated SVG cards from GitHub contribution data. -->
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/chip-org.svg" alt="ORG AION TECHNOLOGIES" height="30"> <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/chip-status.svg" alt="STATUS ACTIVE" height="30"> <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/chip-focus.svg" alt="MODE BUILDING" height="30"></p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-header.dark.svg#gh-dark-mode-only" alt="Amir Mahdi Nazemi — AION Technologies pixel identity" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-header.light.svg#gh-light-mode-only" alt="Amir Mahdi Nazemi — AION Technologies pixel identity" width="100%">
+</p>
 
-<img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/sec-01-identity.svg" alt="01 IDENTITY" width="100%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-about.dark.svg#gh-dark-mode-only" alt="About Amir — git timeline" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-about.light.svg#gh-light-mode-only" alt="About Amir — git timeline" width="100%">
+</p>
 
-```text
-NAME    ::  Amir Mahdi Nazemi
-HANDLE  ::  @AmirMahdiNazemi
-CLASS   ::  Builder
-ORG     ::  Aion Technologies
-STATUS  ::  Active
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-stack.dark.svg#gh-dark-mode-only" alt="Technology stack" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-stack.light.svg#gh-light-mode-only" alt="Technology stack" width="100%">
+</p>
 
-I build software and ship it. This page is the live log: what I'm working on, what I use, and how often I actually show up.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-stats.dark.svg#gh-dark-mode-only" alt="Live GitHub statistics" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-stats.light.svg#gh-light-mode-only" alt="Live GitHub statistics" width="100%">
+</p>
 
-<img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/sec-02-forge.svg" alt="02 FORGE" width="100%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-languages.dark.svg#gh-dark-mode-only" alt="Programming language distribution" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-languages.light.svg#gh-light-mode-only" alt="Programming language distribution" width="100%">
+</p>
 
-<table>
-<tr>
-<td width="33%" valign="top"><img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/card-01.svg" alt="PROJECT ALPHA" width="100%"></td>
-<td width="33%" valign="top"><img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/card-02.svg" alt="PROJECT BRAVO" width="100%"></td>
-<td width="33%" valign="top"><img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/card-03.svg" alt="PROJECT CHARLIE" width="100%"></td>
-</tr>
-</table>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-contributions.dark.svg#gh-dark-mode-only" alt="GitHub contribution calendar" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-contributions.light.svg#gh-light-mode-only" alt="GitHub contribution calendar" width="100%">
+</p>
 
-<img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/sec-03-arsenal.svg" alt="03 ARSENAL" width="100%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-projects.dark.svg#gh-dark-mode-only" alt="Selected AION projects" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-projects.light.svg#gh-light-mode-only" alt="Selected AION projects" width="100%">
+</p>
 
-<img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/stack.svg" alt="Technology stack" width="100%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-footer.dark.svg#gh-dark-mode-only" alt="Everything up-to-date" width="100%">
+  <img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/pixel-footer.light.svg#gh-light-mode-only" alt="Everything up-to-date" width="100%">
+</p>
 
-<img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/sec-04-doctrine.svg" alt="04 DOCTRINE" width="100%">
+<p align="center">
+  <a href="https://github.com/AmirMahdiNazemi">GitHub</a> ·
+  <a href="https://github.com/AION-Industries">AION Technologies</a> ·
+  <a href="https://github.com/AmirMahdiNazemi/lab2phys-releases">LAB2PHYS Releases</a>
+</p>
 
-- **Build what's needed.** Every project starts from a real problem.
-- **Ship small, ship often.** Working software beats perfect plans.
-- **Document honestly.** READMEs say what works and what doesn't.
-- **Finish properly.** Tests, releases and docs are part of the job.
-
-<img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/sec-05-orbit.svg" alt="05 ORBIT" width="100%">
-
-<p align="center"><img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/output/radar.svg" alt="Contribution radar" width="100%"></p>
-
-<p align="center"><sub>Live data from the GitHub API. Refreshes every 12 hours.</sub></p>
-
-<img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/sec-06-signal.svg" alt="06 SIGNAL" width="100%">
-
-Want to talk about a project, or just compare notes? Reach out through GitHub.
-
-- [GitHub profile](https://github.com/AmirMahdiNazemi)
-
-<p align="center"><img src="https://raw.githubusercontent.com/AmirMahdiNazemi/AmirMahdiNazemi/main/assets/footer.svg" alt="End of transmission" width="100%"></p>
+<sub>Live GitHub metrics refresh every 12 hours through GitHub Actions. Language shares are computed from repository byte sizes returned by GitHub, not from line counts. Private project cards are portfolio summaries and do not expose private repository URLs.</sub>
