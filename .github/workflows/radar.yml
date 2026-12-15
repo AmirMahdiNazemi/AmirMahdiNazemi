@@ -1,15 +1,14 @@
-name: Radar
+name: Radar + Pixel Profile
 
-# Renders the animated radar from live GitHub data and publishes it to the
-# `output` branch (a single orphan commit that is force-pushed, so the repo
-# history never grows). The README embeds it from there.
+# Renders the live contribution radar and the light/dark square-grid profile
+# cards, then publishes generated SVGs to the `output` branch.
 
 on:
   schedule:
-    - cron: "17 */12 * * *"      # every 12 hours
-  workflow_dispatch:              # "Run workflow" button
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feat/pixel-grid-profile]
     paths:
       - "scripts/**"
       - "profile.json"
@@ -33,14 +32,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Render radar
+      - name: Render radar and pixel cards
         env:
-          # Optional: add a personal access token as the RADAR_TOKEN secret to
-          # include private contributions. Falls back to the built-in token.
           GH_TOKEN: ${{ secrets.RADAR_TOKEN || github.token }}
-        run: python scripts/radar.py --config profile.json --out dist
+        run: python scripts/radar.py --config profile.json --pixel-config scripts/pixel-profile.json --out dist
 
-      - name: Publish to the output branch
+      - name: Publish generated SVGs to output branch
         working-directory: dist
         env:
           REPO: ${{ github.repository }}
@@ -49,6 +46,6 @@ jobs:
           git init -q -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add radar.svg
-          git commit -q -m "radar: refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git add radar.svg pixel-*.svg
+          git commit -q -m "profile: refresh pixel cards $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" output
