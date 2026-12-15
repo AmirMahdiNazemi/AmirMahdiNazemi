@@ -1,0 +1,23 @@
+{
+  "login": "AmirMahdiNazemi",
+  "display_name": "Amir Mahdi Nazemi",
+  "timeline": [
+    {"tag": "FOCUS", "title": "Computer Engineering", "detail": "Learning fundamentals while building real software.", "when": "NOW"},
+    {"tag": "AION", "title": "AION Technologies", "detail": "A growing ecosystem of practical software products.", "when": "BUILDING"},
+    {"tag": "SYSTEMS", "title": "Local-first engineering", "detail": "Security, offline capability and dependable architecture.", "when": "CORE"},
+    {"tag": "SHIP", "title": "Build · Test · Release", "detail": "Small iterations, measurable gates and honest documentation.", "when": "ALWAYS"}
+  ],
+  "stack": [
+    {"name": "Python", "short": "PY"},
+    {"name": "Rust", "short": "RS"},
+    {"name": "Kotlin", "short": "KT"},
+    {"name": "TypeScript", "short": "TS"},
+    {"name": "React", "short": "RE"}
+  ],
+  "projects": [
+    {"name": "AION VAULT", "description": "Local-first secure vault for Windows and Android.", "stack": "RUST · TAURI · ANDROID", "status": "PRIVATE BUILD"},
+    {"name": "LAB2PHYS", "description": "Offline-capable physics lab platform and engine.", "stack": "PYTHON · RUST · REACT", "status": "PUBLIC RELEASES"},
+    {"name": "AION STUDY", "description": "AI-assisted study planner and tutor for Android.", "stack": "KOTLIN · COMPOSE", "status": "PRIVATE BUILD"},
+    {"name": "AION SYNAPSE", "description": "Bilingual news intelligence and analysis system.", "stack": "TYPESCRIPT · WORKERS", "status": "PRIVATE BUILD"}
+  ]
+}
